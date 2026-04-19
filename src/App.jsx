@@ -8,7 +8,6 @@ function App() {
     {
       id: 1,
       titulo: "Objetivos del curso",
-      tipo: "lista",
       contenido: [
         "Comprender la anatomía y fisiología básica del corazón.",
         "Reconocer las principales patologías cardiovasculares.",
@@ -18,7 +17,6 @@ function App() {
     {
       id: 2,
       titulo: "Fisiología cardiovascular",
-      tipo: "texto",
       subtitulo: "El ciclo cardíaco",
       descripcion:
         "El funcionamiento cardíaco se entiende a partir de las fases de sístole y diástole, fundamentales para el bombeo eficiente de la sangre.",
@@ -27,7 +25,6 @@ function App() {
     {
       id: 3,
       titulo: "Evaluación y cuestionarios",
-      tipo: "evaluacion",
       descripcion:
         "Realiza los cuestionarios del módulo para validar los conocimientos adquiridos en el curso.",
     },
@@ -112,7 +109,7 @@ function App() {
     },
   ];
 
-  const renderInicio = () => {
+  function renderInicio() {
     return (
       <>
         <section className="hero">
@@ -137,16 +134,14 @@ function App() {
 
         <div className="content-grid">
           <main className="main-content">
-            {modulosCurso[0].tipo === "lista" && (
-              <section className="card">
-                <h2>{modulosCurso[0].titulo}</h2>
-                <ul className="objective-list">
-                  {modulosCurso[0].contenido.map((item, index) => (
-                    <li key={index}>{item}</li>
-                  ))}
-                </ul>
-              </section>
-            )}
+            <section className="card">
+              <h2>{modulosCurso[0].titulo}</h2>
+              <ul className="objective-list">
+                {modulosCurso[0].contenido.map((item, index) => (
+                  <li key={index}>{item}</li>
+                ))}
+              </ul>
+            </section>
 
             <section className="card">
               <h2>Anatomía del corazón</h2>
@@ -199,9 +194,9 @@ function App() {
         </div>
       </>
     );
-  };
+  }
 
-  const renderCursos = () => {
+  function renderCursos() {
     return (
       <section className="section-page">
         <div className="section-header">
@@ -231,9 +226,9 @@ function App() {
         </div>
       </section>
     );
-  };
+  }
 
-  const renderRecursos = () => {
+  function renderRecursos() {
     return (
       <section className="section-page">
         <div className="section-header">
@@ -253,9 +248,9 @@ function App() {
         </div>
       </section>
     );
-  };
+  }
 
-  const renderEstudiantes = () => {
+  function renderEstudiantes() {
     return (
       <section className="section-page">
         <div className="section-header">
@@ -283,9 +278,9 @@ function App() {
         </div>
       </section>
     );
-  };
+  }
 
-  const renderTareas = () => {
+  function renderTareas() {
     return (
       <section className="section-page">
         <div className="section-header">
@@ -315,9 +310,9 @@ function App() {
         </div>
       </section>
     );
-  };
+  }
 
-  const renderContenido = () => {
+  function renderContenido() {
     switch (seccionActiva) {
       case "inicio":
         return renderInicio();
@@ -332,7 +327,7 @@ function App() {
       default:
         return renderInicio();
     }
-  };
+  }
 
   return (
     <div className="app">
@@ -383,12 +378,45 @@ function App() {
       {renderContenido()}
 
       <footer className="footer">
-        <div className="footer__content">
-          <span>✚ Curso Médico Online</span>
-          <span>Inicio</span>
-          <span>Mis Cursos</span>
-          <span>Recursos</span>
-          <span>Contacto</span>
+        <div className="footer__grid">
+          <div className="footer__section">
+            <h3>Curso Médico Online</h3>
+            <p>
+              Plataforma educativa orientada a la formación en ciencias médicas,
+              con acceso a cursos, materiales y evaluaciones.
+            </p>
+          </div>
+
+          <div className="footer__section">
+            <h4>Navegación</h4>
+            <ul>
+              <li>Inicio</li>
+              <li>Mis Cursos</li>
+              <li>Recursos</li>
+              <li>Tareas</li>
+            </ul>
+          </div>
+
+          <div className="footer__section">
+            <h4>Soporte</h4>
+            <ul>
+              <li>Contacto</li>
+              <li>Preguntas frecuentes</li>
+              <li>Ayuda técnica</li>
+            </ul>
+          </div>
+
+          <div className="footer__section">
+            <h4>Información</h4>
+            <ul>
+              <li>Política de privacidad</li>
+              <li>Términos de uso</li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="footer__bottom">
+          <span>© 2026 Plataforma Educativa - Ingeniería en Sistemas</span>
         </div>
       </footer>
     </div>
